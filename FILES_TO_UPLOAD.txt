@@ -1,0 +1,62 @@
+📁 FILES TO UPLOAD TO GITHUB (exclude node_modules)
+
+REQUIRED FILES FOR DEPLOYMENT:
+================================
+
+ROOT DIRECTORY:
+├── .gitignore
+├── DEPLOYMENT.md
+├── MANUAL_DEPLOYMENT_STEPS.md
+├── README.md
+├── package.json
+├── package-lock.json
+├── render.yaml
+└── server.js
+
+VIEWS DIRECTORY:
+├── views/
+│   ├── 404.ejs
+│   ├── about.ejs
+│   ├── category.ejs
+│   ├── contact.ejs
+│   ├── error.ejs
+│   ├── index.ejs
+│   ├── layout.ejs
+│   ├── product.ejs
+│   └── partials/
+│       ├── footer.ejs
+│       └── header.ejs
+
+PUBLIC DIRECTORY:
+└── public/
+    ├── css/
+    │   └── style.css
+    ├── js/
+    │   └── main.js
+    └── images/
+        └── logo.svg
+
+⚠️  DO NOT UPLOAD:
+- node_modules/ (will be installed automatically)
+- .git/ (if present)
+- Any .env files
+
+🚀 DEPLOYMENT SUMMARY:
+======================
+1. Upload all above files to: https://github.com/abneesh/demo_website
+2. Go to render.com and create new web service
+3. Connect the GitHub repository
+4. Use these settings:
+   - Build Command: npm install
+   - Start Command: npm start
+   - Node Version: 18
+
+✅ WEBSITE FEATURES:
+===================
+- Company: SuperFine Imaging Solution
+- Products: Inkjet, Laser, Large Format, 3D Printers
+- Pricing: Indian Rupees (₹)
+- Contact: +91 7300886098, Firozabad, UP
+- Responsive design with Bootstrap 5
+- Shopping cart functionality
+- Professional branding with logo
