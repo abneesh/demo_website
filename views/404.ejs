@@ -1,0 +1,48 @@
+<%- include('partials/header') %>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="error-page py-5">
+                <i class="fas fa-exclamation-triangle fa-5x text-warning mb-4"></i>
+                <h1 class="display-1 fw-bold text-muted">404</h1>
+                <h2 class="mb-4">Page Not Found</h2>
+                <p class="lead mb-4">
+                    Sorry, the page you are looking for doesn't exist or has been moved.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <a href="/" class="btn btn-primary btn-lg">
+                        <i class="fas fa-home me-2"></i>Go Home
+                    </a>
+                    <a href="/inkjet-printers" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-shopping-bag me-2"></i>Shop Products
+                    </a>
+                </div>
+                
+                <!-- Search Box -->
+                <div class="mt-5">
+                    <h5>Or search for what you need:</h5>
+                    <div class="input-group input-group-lg">
+                        <input type="text" class="form-control" placeholder="Search products...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Popular Categories -->
+                <div class="mt-5">
+                    <h5>Popular Categories:</h5>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                        <a href="/inkjet-printers" class="btn btn-outline-primary btn-sm">Inkjet Printers</a>
+                        <a href="/laser-printers" class="btn btn-outline-success btn-sm">Laser Printers</a>
+                        <a href="/large-format-printers" class="btn btn-outline-warning btn-sm">Large Format</a>
+                        <a href="/3d-printers" class="btn btn-outline-info btn-sm">3D Printers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,186 @@
+<%- include('partials/header') %>
+
+<div class="container my-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/<%= category %>"><%= category.charAt(0).toUpperCase() + category.slice(1) %></a></li>
+            <li class="breadcrumb-item active" aria-current="page"><%= product.name %></li>
+        </ol>
+    </nav>
+
+    <!-- Product Details -->
+    <div class="row">
+        <div class="col-lg-6">
+            <!-- Product Image -->
+            <div class="product-image bg-light d-flex align-items-center justify-content-center mb-4" style="height: 400px;">
+                <% if (category === 'inkjetPrinters' || category === 'laserPrinters' || category === 'largeFormatPrinters') { %>
+                    <i class="fas fa-print fa-10x text-muted"></i>
+                <% } else if (category === 'd3Printers') { %>
+                    <i class="fas fa-cube fa-10x text-muted"></i>
+                <% } else { %>
+                    <i class="fas fa-print fa-10x text-muted"></i>
+                <% } %>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <!-- Product Info -->
+            <h1 class="display-5 mb-3"><%= product.name %></h1>
+            <p class="lead text-muted mb-4">by <%= product.brand %></p>
+            
+            <!-- Price -->
+            <div class="price-section mb-4">
+                <span class="display-4 text-primary fw-bold"><%= product.price %></span>
+                <span class="text-muted ms-2">Free shipping on orders over ₹100</span>
+            </div>
+
+            <!-- Specifications -->
+            <div class="specifications mb-4">
+                <h5>Specifications</h5>
+                <div class="row">
+                    <% if (category === 'inkjetPrinters' || category === 'laserPrinters') { %>
+                        <div class="col-6">
+                            <strong>Type:</strong> <%= product.type %><br>
+                            <strong>Print Speed:</strong> <%= product.printSpeed %><br>
+                            <strong>Connectivity:</strong> <%= product.connectivity %>
+                        </div>
+                        <div class="col-6">
+                            <strong>Features:</strong> <%= product.features %><br>
+                            <strong>Brand:</strong> <%= product.brand %>
+                        </div>
+                    <% } else if (category === 'largeFormatPrinters') { %>
+                        <div class="col-6">
+                            <strong>Type:</strong> <%= product.type %><br>
+                            <strong>Print Width:</strong> <%= product.printWidth %><br>
+                            <strong>Connectivity:</strong> <%= product.connectivity %>
+                        </div>
+                        <div class="col-6">
+                            <strong>Features:</strong> <%= product.features %><br>
+                            <strong>Brand:</strong> <%= product.brand %>
+                        </div>
+                    <% } else if (category === 'd3Printers') { %>
+                        <div class="col-6">
+                            <strong>Type:</strong> <%= product.type %><br>
+                            <strong>Build Volume:</strong> <%= product.buildVolume %><br>
+                            <strong>Connectivity:</strong> <%= product.connectivity %>
+                        </div>
+                        <div class="col-6">
+                            <strong>Features:</strong> <%= product.features %><br>
+                            <strong>Brand:</strong> <%= product.brand %>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions mb-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text">Qty</span>
+                            <input type="number" class="form-control" value="1" min="1" max="10">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                        <button class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-heart me-2"></i>Add to Wishlist
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-outline-info w-100">
+                            <i class="fas fa-balance-scale me-2"></i>Compare
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <h6>Key Features:</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success me-2"></i>High Performance</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Energy Efficient</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Latest Technology</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Manufacturer Warranty</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Information -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button" role="tab">
+                        Description
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="specifications-tab" data-bs-toggle="tab" data-bs-target="#specifications" type="button" role="tab">
+                        Specifications
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab">
+                        Reviews
+                    </button>
+                </li>
+            </ul>
+            <div class="tab-content" id="productTabsContent">
+                <div class="tab-pane fade show active" id="description" role="tabpanel">
+                    <div class="p-4">
+                        <h5>Product Description</h5>
+                        <p>The <%= product.name %> is a high-performance <%= category.slice(0, -1) %> designed for enthusiasts and professionals. 
+                        Built with the latest technology and engineered for reliability, this product delivers exceptional performance 
+                        for demanding applications.</p>
+                        <p>Whether you're gaming, content creation, or professional workloads, this <%= product.brand %> product 
+                        provides the power and efficiency you need.</p>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="specifications" role="tabpanel">
+                    <div class="p-4">
+                        <h5>Detailed Specifications</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <% if (category === 'processors') { %>
+                                    <tr><td><strong>Cores</strong></td><td><%= product.cores %></td></tr>
+                                    <tr><td><strong>Threads</strong></td><td><%= product.threads %></td></tr>
+                                    <tr><td><strong>Base Clock</strong></td><td><%= product.baseSpeed %></td></tr>
+                                    <tr><td><strong>Boost Clock</strong></td><td><%= product.boostSpeed %></td></tr>
+                                <% } else if (category === 'graphics') { %>
+                                    <tr><td><strong>Memory</strong></td><td><%= product.memory %></td></tr>
+                                    <tr><td><strong>Core Clock</strong></td><td><%= product.coreClock %></td></tr>
+                                    <tr><td><strong>Boost Clock</strong></td><td><%= product.boostClock %></td></tr>
+                                <% } %>
+                                <tr><td><strong>Brand</strong></td><td><%= product.brand %></td></tr>
+                                <tr><td><strong>Warranty</strong></td><td>3 Years Manufacturer Warranty</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    <div class="p-4">
+                        <h5>Customer Reviews</h5>
+                        <div class="text-center py-4">
+                            <i class="fas fa-star-half-alt fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No reviews yet. Be the first to review this product!</p>
+                            <button class="btn btn-primary">Write a Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
